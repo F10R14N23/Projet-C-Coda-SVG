@@ -1,0 +1,110 @@
+# Obligatoire :
+    # Principal :
+        - Viewport :
+            - Taille gérable par l'utilisateur
+
+        - Interface graphique :
+            - Affichage des formes
+            - Affichage des axes
+            
+        - Implementation des formes primaires:
+            - Cercle
+            - Carré
+            - Rectangle
+            - Ligne
+            - Lignes parallèles
+            - Polygones
+
+        - Stylisation des formes :
+            - Couleur de trait 
+            - Couleur de fond
+            - Deplacement en X et en Y
+            - Pivotement en degré
+            - Inversion axe X et Y
+
+        - Interaction utilisateur :
+            - Forme
+            - Coordonnées
+            - Taille
+            - Couleur
+            - Grouper/Dégrouper
+            
+        - Gestion des erreurs :
+            - Valeurs invalides
+            - Forme non supportée
+            - Couleur non supportée
+            - Dépassement du viewport
+            - Forme introuvable
+            -  
+        - Logs :
+            - Listage de l'état des variables et fonction vitales
+    # Secondaire :
+        - Implémentation de formes avancées :
+            - Ellipses
+            - Trajectoires
+            - Création de groupes
+# (Optionnel) :
+    - Logs :
+        - Listage de l'état de toutes les variables et fonctions
+        - Erreurs
+        - Actions utilisateur (ajout, suppression, modification)
+        - Problème de sauvegarde/chargement
+        
+    - Gestion des priorités des formes (superposition/plans) :
+        - Monter/Descendre une forme
+        - Monter/Descendre au premier/dernier plan
+        
+    - Ajout des triangles (inutile, full maths) :
+        - Demander les angles, taille
+
+    - Choix assité des couleurs :
+        - roue des couleurs etc..
+
+
+    - Optimisation :
+        - afficher uniquement ce qui est dans le viewport
+        - Réduire ce qui dépasse du viewport en indiquand l'échelle pour pouvoir l'afficher
+                    
+    - Interaction utilisateur avancée :
+        - Sélection multiple
+        - Copier/Coller
+        - Undo/Redo
+        - Zoom in/Zoom out
+
+    - Warnings (pas erreur mais prévention) :
+        - Forme en dehors du viewport
+        - Forme trop grande pour le viewport
+        - Forme trop petite pour le viewport
+        - Forme invisible (couleur de fond et de trait identique)
+        - Forme non visible (opacité 0)
+
+# (Bonus) :
+    - Sauvegarde/Export :
+        - Export en SVG
+            - Version SVG
+        - Export en PNG
+    - Ajout de formes complexes :
+
+    - Stylisation des formes avancée:
+        - Opacité globale
+        - Scale (redimensionnement) manuel
+        - Dégradé de couleur
+        - Texture (image de fond)
+        - Animation (rotation, déplacement, changement de couleur)
+    - Interface graphique :
+        - Grille
+        - Boutons interactifs
+        - Petites features mineurs :
+            - Undo/Redo
+            - Multi-sélection
+            - Zoom in/Zoom out
+            - Afficher les coordonnées de la souris dans le viewport
+            - Afficher les coordonnées de la forme sélectionnée
+            - Afficher la taille de la forme sélectionnée
+            - Afficher la rotation de la forme sélectionnée
+            - Afficher la couleur de la forme sélectionnée
+            - Afficher le nombre de formes dans le viewport
+            - Afficher le nombre de formes sélectionnées
+            - Afficher les dimensions du viewport
+            - Épaisseur du trait
+            - Style de terminaison 
