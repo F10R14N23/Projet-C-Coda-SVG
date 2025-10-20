@@ -9,6 +9,10 @@ SRCS = Forme/carre.c \
 	   Forme/rectangle.c \
 	   Forme/elipse.c \
 	   Forme/trait.c \
+	   Forme/polygone.c \
+	   Forme/polyline.c \
+	   Forme/path.c \
+	   Forme/quitter.c \
 	   Creation.c \
 	   Shape.c \
        Main.c

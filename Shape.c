@@ -38,56 +38,112 @@ void afficher_formes(Shape_nd *begin) {
     printf("\n=== Liste des formes créées ===\n");
 
     while (courant != NULL) {
-        printf("%d. ", i);
-        switch (courant->type) {
-            case TYPE_CARRE:
-                printf("Carré (%d, %d) taille %d | contour: %s | fond: %s\n",
-                       courant->data.carre.x, courant->data.carre.y,
-                       courant->data.carre.taille,
-                       courant->data.carre.couleur_trait,
-                       courant->data.carre.couleur_fond);
-                break;
+    printf("%d. ", i);
+    switch (courant->type) {
+        case TYPE_CARRE:
+            printf("Carré (%d, %d) taille %d | contour: %s | fond: %s\n",
+                   courant->data.carre.x, courant->data.carre.y,
+                   courant->data.carre.taille,
+                   courant->data.carre.couleur_trait,
+                   courant->data.carre.couleur_fond);
+            break;
 
-            case TYPE_CERCLE:
-                printf("Cercle (%d, %d) rayon %d | contour: %s | fond: %s\n",
-                       courant->data.cercle.x, courant->data.cercle.y,
-                       courant->data.cercle.rayon,
-                       courant->data.cercle.couleur_trait,
-                       courant->data.cercle.couleur_fond);
-                break;
+        case TYPE_CERCLE:
+            printf("Cercle (%d, %d) rayon %d | contour: %s | fond: %s\n",
+                   courant->data.cercle.x, courant->data.cercle.y,
+                   courant->data.cercle.rayon,
+                   courant->data.cercle.couleur_trait,
+                   courant->data.cercle.couleur_fond);
+            break;
 
-            case TYPE_RECTANGLE:
-                printf("Rectangle (%d, %d) largeur %d hauteur %d | contour: %s | fond: %s\n",
-                       courant->data.rectangle.x, courant->data.rectangle.y,
-                       courant->data.rectangle.largeur,
-                       courant->data.rectangle.hauteur,
-                       courant->data.rectangle.couleur_trait,
-                       courant->data.rectangle.couleur_fond);
-                break;
+        case TYPE_RECTANGLE:
+            printf("Rectangle (%d, %d) largeur %d hauteur %d | contour: %s | fond: %s\n",
+                   courant->data.rectangle.x, courant->data.rectangle.y,
+                   courant->data.rectangle.largeur,
+                   courant->data.rectangle.hauteur,
+                   courant->data.rectangle.couleur_trait,
+                   courant->data.rectangle.couleur_fond);
+            break;
 
-            case TYPE_ELIPSE:
-                printf("Ellipse (%d, %d) rayon1 %d rayon2 %d | contour: %s | fond: %s\n",
-                       courant->data.elipse.x, courant->data.elipse.y,
-                       courant->data.elipse.rayon1,
-                       courant->data.elipse.rayon2,
-                       courant->data.elipse.couleur_trait,
-                       courant->data.elipse.couleur_fond);
-                break;
+        case TYPE_ELIPSE:
+            printf("Ellipse (%d, %d) rayon1 %d rayon2 %d | contour: %s | fond: %s\n",
+                   courant->data.elipse.x, courant->data.elipse.y,
+                   courant->data.elipse.rayon1,
+                   courant->data.elipse.rayon2,
+                   courant->data.elipse.couleur_trait,
+                   courant->data.elipse.couleur_fond);
+            break;
 
-            case TYPE_TRAIT:
-                printf("Trait (%d, %d) -> (%d, %d) | couleur: %s\n",
-                       courant->data.trait.x1, courant->data.trait.y1,
-                       courant->data.trait.x2, courant->data.trait.y2,
-                       courant->data.trait.couleur_trait);
-                break;
+        case TYPE_TRAIT:
+            printf("Trait (%d, %d) -> (%d, %d) | couleur: %s\n",
+                   courant->data.trait.x1, courant->data.trait.y1,
+                   courant->data.trait.x2, courant->data.trait.y2,
+                   courant->data.trait.couleur_trait);
+            break;
 
-            default:
-                printf("Type inconnu\n");
-                break;
-        }
-        courant = courant->next;
-        i++;
+        case TYPE_POLYGONE:
+            printf("Polygone (%d points) | contour: %s | fond: %s\n",
+                   courant->data.polygone.nombre_sommets,
+                   courant->data.polygone.couleur_trait,
+                   courant->data.polygone.couleur_fond);
+            printf("  Points : ");
+            for (int j = 0; j < courant->data.polygone.nombre_sommets; j++) {
+                printf("(%d, %d)", 
+                       courant->data.polygone.x[j],
+                       courant-> data.polygone.y[j]);
+                if (j < courant -> data.polygone.nombre_sommets - 1)
+                    printf(" -> ");
+            }
+            printf("\n");
+            break;
+
+        case TYPE_POLYLINE:
+            printf("Polyline (%d points) | contour: %s ",
+                   courant -> data.polyline.nombre_sommets,
+                   courant -> data.polyline.couleur);
+            printf("  Points : ");
+            for (int j = 0; j < courant -> data.polyline.nombre_sommets; j++) {
+                printf("(%d, %d)", 
+                       courant -> data.polyline.x[j],
+                       courant -> data.polyline.y[j]);
+                if (j < courant -> data.polyline.nombre_sommets - 1)
+                    printf(" -> ");
+            }
+            printf("\n");
+            break;
+
+        case TYPE_PATH:
+            printf("Path (%d points) | contour: %s",
+                courant -> data.path.nombre_sommets,
+                courant -> data.path.couleur_trait);
+
+            if (courant -> data.path.ferme) {
+            printf(" | fond: %s", courant -> data.path.couleur_fond);
+            }
+
+            printf(" | fermé: %s\n", courant -> data.path.ferme ? "Oui" : "Non");
+
+            printf("  Points : ");
+            for (int j = 0; j < courant -> data.path.nombre_sommets; j++) {
+                printf("(%d, %d)", 
+               courant -> data.path.x[j],
+               courant -> data.path.y[j]);
+            if (j < courant -> data.path.nombre_sommets - 1)
+            printf(" -> ");
+            }
+            printf("\n");
+            break;
+            
+
+        default:
+            printf("Type inconnu\n");
+            break;
+            
     }
+    courant = courant->next;
+    i++;
+}
+
 }
 
 /* Supprime une forme selon son index */

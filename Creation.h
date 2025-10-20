@@ -1,8 +1,7 @@
 #ifndef CREATION_H
 #define CREATION_H
-
 #include <stdio.h>
-#include "Shape.h" // important pour connaître Shape_nd
+#include "Shape.h"
 
 typedef struct {
     int Carre;
@@ -12,6 +11,7 @@ typedef struct {
     int Trait;
     int Polygone;
     int Polyline;
+    int Path;
 } Creation;
 
 void creation_forme(Creation *crea, Shape_nd **begin, Shape_nd **end);

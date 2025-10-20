@@ -5,7 +5,11 @@
 #include "Forme/rectangle.h"
 #include "Forme/elipse.h"
 #include "Forme/trait.h"
-#include "Shape.h"   // pour Shape_nd, TYPE_CARRE, etc.
+#include "Forme/polygone.h"
+#include "Forme/polyline.h"
+#include "Forme/path.h"
+#include "Forme/quitter.h"
+#include "Shape.h"
 #include "Creation.h"
 
 void creation_forme(Creation *crea, Shape_nd **begin, Shape_nd **end) {
@@ -17,6 +21,9 @@ void creation_forme(Creation *crea, Shape_nd **begin, Shape_nd **end) {
     Rectangle r;
     Elipse el;
     Trait t;
+    Polygone p;
+    Polyline po;
+    Path pa;
     Shape_nd nouvelle_forme; // la structure à ajouter dans la liste
 
     printf("=== CHOISIR UNE FORME A CREER ===\n");
@@ -25,6 +32,10 @@ void creation_forme(Creation *crea, Shape_nd **begin, Shape_nd **end) {
     printf("3. Creer un rectangle\n");
     printf("4. Creer une ellipse\n");
     printf("5. Creer une ligne\n");
+    printf("6. Creer un polygone\n");
+    printf("7. Creer un Polyline\n");
+    printf("8. Creer un Path\n");
+    printf("9. Quitter\n");
     printf("Choix : ");
     scanf("%d", &choix_forme);
 
@@ -67,6 +78,35 @@ void creation_forme(Creation *crea, Shape_nd **begin, Shape_nd **end) {
             nouvelle_forme.type = TYPE_TRAIT;
             nouvelle_forme.data.trait = t;
             ajouter_forme(begin, end, nouvelle_forme);
+            break;
+
+       case 6:
+            printf("\n=== Creation d'un Polygone ===\n");
+            creer_polygone(&p);
+            nouvelle_forme.type = TYPE_POLYGONE;
+            nouvelle_forme.data.polygone = p;
+            ajouter_forme(begin, end, nouvelle_forme);
+            break;
+
+        case 7:
+            printf("\n=== Creation d'un Polyline ===\n");
+            creer_polyline(&po);
+            nouvelle_forme.type = TYPE_POLYLINE;
+            nouvelle_forme.data.polyline = po;
+            ajouter_forme(begin, end, nouvelle_forme);
+            break;
+
+        case 8:
+            printf("\n=== Creation d'un Path ===\n");
+            creer_path(&pa);
+            nouvelle_forme.type = TYPE_PATH;
+            nouvelle_forme.data.path = pa;
+            ajouter_forme(begin, end, nouvelle_forme);
+            break;
+        
+        case 9:
+            quitter_programme();
+            printf("\nRetour au menu principal.\n");
             break;
 
         default:

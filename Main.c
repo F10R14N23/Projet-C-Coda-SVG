@@ -12,6 +12,8 @@ int main() {
 
     Creation crea;           // structure utilisée dans creation_forme
 
+    printf("\n\n\n");
+
     printf("=== Bienvenue dans le programme de création de formes ===\n");
 
     // Boucle principale du menu
@@ -22,8 +24,12 @@ int main() {
         printf("3. Supprimer une forme\n");
         printf("4. Quitter\n");
         printf("===============================================\n");
+        printf("\n\n");
         printf("Choix : ");
         scanf("%d", &choix_menu);
+
+        printf("\n\n");
+
 
         switch (choix_menu) {
             case 1:
