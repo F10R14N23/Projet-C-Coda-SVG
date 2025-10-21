@@ -1,6 +1,6 @@
 #ifndef POLYGONE_H
 #define POLYGONE_H
-#define MAX_SOMMETS 15
+#include "constantes.h"
 
 typedef struct {
     int nombre_sommets;

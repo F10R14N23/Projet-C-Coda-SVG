@@ -1,7 +1,7 @@
 #ifndef PATH_H
 #define PATH_H
-#include <stdbool.h> 
-#define MAX_SOMMETS 20
+#include <stdbool.h>
+#include "constantes.h"
 
 typedef struct {
     int nombre_sommets;          

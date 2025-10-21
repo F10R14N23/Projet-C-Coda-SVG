@@ -19,7 +19,7 @@ typedef enum {
     TYPE_TRAIT,
     TYPE_POLYGONE,
     TYPE_POLYLINE,
-    TYPE_PATH
+    TYPE_PATH,
 
 } Shape_Type;
 

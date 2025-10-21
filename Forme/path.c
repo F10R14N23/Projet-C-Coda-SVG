@@ -9,7 +9,7 @@ void creer_path(Path *pa) {
     scanf("%d", &pa->nombre_sommets);
 
     if (pa -> nombre_sommets < 2) {
-        printf("Erreur : \n Un chemin ne peut pas avoir plus de %d points.\n");
+        printf("Erreur : \n Un chemin doit avoir au moins 2 points.\n");
         return;
     }
 

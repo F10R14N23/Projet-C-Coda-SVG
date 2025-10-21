@@ -13,7 +13,9 @@ SRCS = Forme/carre.c \
 	   Forme/polyline.c \
 	   Forme/path.c \
 	   Forme/quitter.c \
+	   groupe.c \
 	   Creation.c \
+	   export_svg.c \
 	   Shape.c \
        Main.c
 
